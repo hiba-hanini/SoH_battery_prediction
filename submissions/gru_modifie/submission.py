@@ -65,9 +65,9 @@ def seq_window(a, f):
 
 
 
-def load_model(path=None):
-    if path is None:
-        path = Path(__file__).resolve().with_name("weights.pt")
+def load_model():
+
+    path = Path(__file__).resolve().with_name("weights.pt")
 
     ckpt = torch.load(path, map_location="cpu", weights_only=True)
 
