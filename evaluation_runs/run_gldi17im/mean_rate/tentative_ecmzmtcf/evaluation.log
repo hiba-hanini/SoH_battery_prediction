@@ -1,0 +1,12 @@
+Requirement already satisfied: numpy in /usr/lib/python3/dist-packages (from -r /home/hiba/SoH_battery_prediction/submissions/mean_rate/requirements.txt (line 1)) (2.2.4)
+Collecting pandas (from -r /home/hiba/SoH_battery_prediction/submissions/mean_rate/requirements.txt (line 2))
+  Using cached pandas-3.1.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Requirement already satisfied: python-dateutil>=2.9.0 in /usr/lib/python3/dist-packages (from pandas->-r /home/hiba/SoH_battery_prediction/submissions/mean_rate/requirements.txt (line 2)) (2.9.0)
+Using cached pandas-3.1.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+Installing collected packages: pandas
+Successfully installed pandas-3.1.2
+MAE macro cellule : 23.04050 points
+domain_b346a28175ee4f3c : 23.06549 points
+domain_d18bae7879e18ee9 : 17.24684 points
+domain_e3047dfb4ba7ddb3 : 25.64986 points
+Temps total de prédiction : 4.39 s

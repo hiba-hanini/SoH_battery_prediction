@@ -1,0 +1,4 @@
+﻿submission,status,attempt,mae_macro_cell_pts,inference_seconds,n_origins,n_pairs,n_cells,rank_mae,rank_inference
+gru_simple,délai dépassé (installation),gru_simple/tentative___5nxhs3,,,,,,,
+lightgbm,installation échouée (code 1),lightgbm/tentative_65nwmwj1,,,,,,,
+mean_rate,échec (code 1),mean_rate/tentative_hoooozsl,,,,,,,

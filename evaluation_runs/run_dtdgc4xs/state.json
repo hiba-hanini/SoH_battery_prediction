@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "test": "2dbc27a1ba3663700410802022e93d436a7c1cea66fc237743bd0d34889958cc",
+    "schema": "73fb7513d7ad305a15b41865680eee95348926395173678eab1e638b118ff8ae",
+    "evaluator": "edb979b459d323ee2af9d4a1f5e302b4e7794f8a7b74b016f674d6274d50d63c",
+    "launcher": null,
+    "batch": "fd2af5b355526eb1aaca38cb1a524f62dae6b65aae537a51bf36e5ffb04faddf",
+    "origin_stride": 8,
+    "target_stride": 8
+  },
+  "entries": {
+    "gru_simple": {
+      "signature": {
+        "requirements.txt": "e8bdf1e6789d0ad6f274024768b796d0d0f7eee68193b2e8778b1fa68133ac30",
+        "submission.py": "c7d0654d19ac7b2c4d6c9db79c02507bb27adc7354d662c3893bb24e0ee73f98",
+        "weights.pt": "082889bd352e1ee828493158e1e27a0124489e5098e8a6271a6fdf6b4f2c6dec"
+      },
+      "result": {
+        "status": "délai dépassé (installation)",
+        "attempt": "gru_simple/tentative_nws8j_lc"
+      }
+    },
+    "lightgbm": {
+      "signature": {
+        "model.txt": "42e67b30a04bb1a71b5c1b886a03c898680c3cd5bb1fe3259c0faa2a520b5e99",
+        "submission.py": "b6294dec151cbb4b8586fed18c2a2d2d8044bb0f5640cfe1bbc53bd4562c1644"
+      },
+      "result": {
+        "status": "requirements.txt absent",
+        "attempt": "lightgbm/tentative_d10secnn"
+      }
+    },
+    "mean_rate": {
+      "signature": {
+        "requirements.txt": "457e45615e94382f80e281e64bb96095df4a11779dfa61cf6071c6d5d8ab89b2",
+        "submission.py": "ad8824ddf7f178cbc0a53d68a22936bc6f4ecfaa16b0e8cdf0752603dda7e30d",
+        "weights.json": "60b32d9bba34e467178e1b7d97d14f94ab34698d2060423c90f0a2f0f9ef1c82"
+      },
+      "result": {
+        "status": "échec (code 1)",
+        "attempt": "mean_rate/tentative_4pzq9tdo"
+      }
+    }
+  }
+}
