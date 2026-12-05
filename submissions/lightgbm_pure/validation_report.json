@@ -1,0 +1,16 @@
+{
+  "mae_macro_cell_pts": 2.6594656306939943,
+  "mae_by_domain_pts": {
+    "domain_b346a28175ee4f3c": 2.429203856430498,
+    "domain_d18bae7879e18ee9": 4.118096939366253,
+    "domain_e3047dfb4ba7ddb3": 4.578160380388086
+  },
+  "inference_seconds": 13.152375777252018,
+  "n_origins": 3185,
+  "n_pairs": 341289,
+  "n_cells": 26,
+  "training_data": "val_split/train.parquet",
+  "training_cells": 105,
+  "rounds": 600,
+  "seed": 2026
+}
