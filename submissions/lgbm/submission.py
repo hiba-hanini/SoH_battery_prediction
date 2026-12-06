@@ -5,7 +5,7 @@ import lightgbm as lgb
 try:
     from .soh_features import predict_soh
 except ImportError:
-    from soh_features import predict_soh
+    from submissions.lgbm.soh_features import predict_soh
 
 
 def load_model():
