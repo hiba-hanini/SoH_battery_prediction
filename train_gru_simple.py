@@ -14,21 +14,19 @@ PAIRS_PER_CELL = 128
 BATCH_SIZE = 64
 
 
-def main():
+def train_model(train):
     torch.set_num_threads(1)
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
-    train = pd.read_parquet(
-        ROOT / "train.parquet", columns=["cell_id", "point_index", "soh_pct", *FEATURES]
-    ).sort_values(["cell_id", "point_index"])
+    train = train.sort_values(["cell_id", "point_index"])
 
     values = train[FEATURES].astype("float32").replace([np.inf, -np.inf], np.nan)
     median = values.median().fillna(0)
     scale = values.fillna(median).std().fillna(1)
     scale = scale.where(scale > 1e-6, 1)
     model = GRU()
-    model.median.copy_(torch.from_numpy(median.to_numpy(np.float32)))
-    model.scale.copy_(torch.from_numpy(scale.to_numpy(np.float32)))
+    model.median.copy_(torch.from_numpy(median.to_numpy(np.float32, copy=True)))
+    model.scale.copy_(torch.from_numpy(scale.to_numpy(np.float32, copy=True)))
 
     histories, horizons, targets = [], [], []
     for _, cell in train.groupby("cell_id", sort=False):
