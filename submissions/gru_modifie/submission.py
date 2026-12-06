@@ -4,8 +4,10 @@ import torch
 from torch import nn
 import numpy as np
 
-from submissions.gru_modifie.soh_features import UPPER_MARGIN
-from submissions.gru_modifie.soh_features import history_arrays, origin_features, pair_features, UPPER_MARGIN
+try:  # importé comme paquet (train_gru_modifie.py)
+    from .soh_features import history_arrays, origin_features, pair_features, UPPER_MARGIN
+except ImportError:  # chargé seul par l'évaluateur : le dossier de submission.py est dans sys.path
+    from soh_features import history_arrays, origin_features, pair_features, UPPER_MARGIN
 
 SEQ_NAMES = ["efc_rel", "soh_cu_rel", "t_mean", "soc_mean", "soc_std", "v_mean", "v_std",
              "crate_rms", "rest", "log_duration", "is_real"]
@@ -65,9 +67,9 @@ def seq_window(a, f):
 
 
 
-def load_model(path=None):
-    if path is None:
-        path = Path(__file__).resolve().with_name("weights.pt")
+def load_model():
+
+    path = Path(__file__).resolve().with_name("weights.pt")
 
     ckpt = torch.load(path, map_location="cpu", weights_only=True)
 
