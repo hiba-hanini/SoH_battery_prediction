@@ -106,7 +106,76 @@ def main():
     print(f"Graphiques sauvegardés dans : {output}")
 
 
+
+
 if __name__ == "__main__":
     main()
+
+
+from pathlib import Path
+
+import numpy as np
+import matplotlib.pyplot as plt
+from PyALE import ale
+
+OUTPUT = Path("ale_results")
+OUTPUT.mkdir(exist_ok=True)
+
+FEATURES = [
+    "degradation_rate_x_horizon",
+    "efc_at_target_since_anchor",
+    "last_v_std",
+]
+
+# Vérifier que les colonnes existent
+for feature in FEATURES:
+    if feature not in X.columns:
+        raise ValueError(f"Feature absente de X : {feature}")
+
+# Conserver toutes les features : le modèle en a besoin
+# pour calculer les prédictions conditionnelles locales.
+X_ale = X.replace([np.inf, -np.inf], np.nan).dropna(
+    subset=FEATURES
+).copy()
+
+# Échantillonnage pour limiter le coût du calcul.
+# On garde ici un échantillon aléatoire reproductible.
+if len(X_ale) > 5000:
+    X_ale = X_ale.sample(
+        n=5000,
+        random_state=42
+    )
+
+for feature in FEATURES:
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+
+    ale(
+        X=X_ale,
+        model=model,
+        feature=[feature],
+        feature_type="continuous",
+        grid_size=15,
+        include_CI=True,
+        C=0.95,
+        plot=True,
+        ax=ax,
+    )
+
+    ax.set_title(f"ALE — {feature}")
+    ax.set_xlabel(feature)
+    ax.set_ylabel("Effet ALE sur la variation prédite de SoH")
+
+    ax.grid(alpha=0.2)
+    fig.tight_layout()
+
+    filename = OUTPUT / f"ale_{feature}.png"
+    fig.savefig(filename, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"Graphique sauvegardé : {filename}")
+
+print("Analyse ALE terminée.")
+
+
 
 
