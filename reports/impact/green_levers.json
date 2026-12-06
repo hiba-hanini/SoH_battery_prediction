@@ -1,0 +1,132 @@
+{
+  "green_coding_numpy_vs_pandas": {
+    "equivalence_verified": true,
+    "pairs_shape": [
+      104066,
+      37
+    ],
+    "make_pairs_pandas_seconds": 8.80546240194235,
+    "make_pairs_numpy_seconds": 0.31623125390615314,
+    "make_pairs_speedup": 27.84500991972007,
+    "pandas_pipeline": {
+      "wall_seconds": 14.67162025498692,
+      "energy_kwh": 6.316763549108449e-05,
+      "energy_wh": 0.06316763549108449,
+      "emissions_mg_co2e": 2.6176668147505415,
+      "cpu_power_w": 8.15056529040467,
+      "ram_power_w": 10.0,
+      "measurement_repeats": 1,
+      "mae_macro_cell_pts": 3.235034005082809
+    },
+    "numpy_pipeline": {
+      "wall_seconds": 4.728450185037218,
+      "energy_kwh": 3.32241959223261e-05,
+      "energy_wh": 0.033224195922326095,
+      "emissions_mg_co2e": 1.3768106790211934,
+      "cpu_power_w": 15.626952334643585,
+      "ram_power_w": 10.0,
+      "measurement_repeats": 1,
+      "mae_macro_cell_pts": 3.237579365415957
+    },
+    "full_train_speedup": 3.102839129280462,
+    "full_train_energy_reduction_factor": 1.9012540029189062,
+    "full_train_energy_savings_pct": 47.403135064291945,
+    "mae_diff_pts": 0.0025453603331477836
+  },
+  "usage_reduction_policies": {
+    "stride_8_ref": {
+      "mae_macro_cell_pts": 3.237579365415957,
+      "overestimation_gt5_pct": 14.939440965368705,
+      "underestimation_lt5_pct": 5.056807392509179,
+      "n_cells": 26,
+      "n_origins": 3185,
+      "n_pairs": 341289,
+      "lgbm_calls": 3185,
+      "lgbm_call_fraction_pct": 100.0,
+      "inference_wall_seconds": 7.9076993690105155,
+      "inference_energy_wh": 0.030166875543673522,
+      "inference_emissions_mg_co2e": 1.2501153225298307,
+      "energy_savings_vs_stride8_pct": 0.0,
+      "time_savings_vs_stride8_pct": 0.0
+    },
+    "stride_16": {
+      "mae_macro_cell_pts": 3.3320571133737316,
+      "overestimation_gt5_pct": 15.4002202136999,
+      "underestimation_lt5_pct": 5.215638766142269,
+      "n_cells": 26,
+      "n_origins": 1597,
+      "n_pairs": 171443,
+      "lgbm_calls": 1597,
+      "lgbm_call_fraction_pct": 100.0,
+      "inference_wall_seconds": 4.3170751760480925,
+      "inference_energy_wh": 0.016297684266913758,
+      "inference_emissions_mg_co2e": 0.675376036020906,
+      "energy_savings_vs_stride8_pct": 45.97490136716647,
+      "time_savings_vs_stride8_pct": 45.40668562886597
+    },
+    "stride_32": {
+      "mae_macro_cell_pts": 3.460021846786253,
+      "overestimation_gt5_pct": 15.487761260127913,
+      "underestimation_lt5_pct": 5.948136655458088,
+      "n_cells": 26,
+      "n_origins": 806,
+      "n_pairs": 86530,
+      "lgbm_calls": 806,
+      "lgbm_call_fraction_pct": 100.0,
+      "inference_wall_seconds": 2.2218941999599338,
+      "inference_energy_wh": 0.008303439891280712,
+      "inference_emissions_mg_co2e": 0.34409454909467263,
+      "energy_savings_vs_stride8_pct": 72.47497547679552,
+      "time_savings_vs_stride8_pct": 71.90214123886253
+    },
+    "cascade_ols_to_lgbm": {
+      "mae_macro_cell_pts": 4.127447937869791,
+      "overestimation_gt5_pct": 18.953247671483105,
+      "underestimation_lt5_pct": 4.690507026208813,
+      "n_cells": 26,
+      "n_origins": 3185,
+      "n_pairs": 341289,
+      "lgbm_calls": 3161,
+      "lgbm_call_fraction_pct": 99.24646781789639,
+      "inference_wall_seconds": 8.798741645994596,
+      "inference_energy_wh": 0.03339803707958796,
+      "inference_emissions_mg_co2e": 1.384014656578125,
+      "energy_savings_vs_stride8_pct": -10.710958551993844,
+      "time_savings_vs_stride8_pct": -11.26803429675116
+    }
+  },
+  "data_efficiency_curve": [
+    {
+      "fraction": 0.25,
+      "n_train_cells": 26,
+      "training_wall_seconds": 1.4445826100418344,
+      "training_energy_wh": 0.010548891398911102,
+      "training_emissions_mg_co2e": 0.43714605957087604,
+      "mae_macro_cell_pts": 3.985310037677501
+    },
+    {
+      "fraction": 0.5,
+      "n_train_cells": 52,
+      "training_wall_seconds": 2.8582762009464204,
+      "training_energy_wh": 0.021886544243098726,
+      "training_emissions_mg_co2e": 0.9069783934340112,
+      "mae_macro_cell_pts": 3.5014752212839872
+    },
+    {
+      "fraction": 0.75,
+      "n_train_cells": 79,
+      "training_wall_seconds": 4.400561182992533,
+      "training_energy_wh": 0.03250753920601762,
+      "training_emissions_mg_co2e": 1.34711242469737,
+      "mae_macro_cell_pts": 3.6413985740322943
+    },
+    {
+      "fraction": 1.0,
+      "n_train_cells": 105,
+      "training_wall_seconds": 4.79297851503361,
+      "training_energy_wh": 0.03423536063901403,
+      "training_emissions_mg_co2e": 1.418713344880741,
+      "mae_macro_cell_pts": 3.237579365415957
+    }
+  ]
+}

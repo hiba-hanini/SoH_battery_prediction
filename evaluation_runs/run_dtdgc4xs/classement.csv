@@ -1,4 +1,0 @@
-﻿submission,status,attempt,mae_macro_cell_pts,inference_seconds,n_origins,n_pairs,n_cells,rank_mae,rank_inference
-gru_simple,délai dépassé (installation),gru_simple/tentative_nws8j_lc,,,,,,,
-lightgbm,requirements.txt absent,lightgbm/tentative_d10secnn,,,,,,,
-mean_rate,échec (code 1),mean_rate/tentative_4pzq9tdo,,,,,,,

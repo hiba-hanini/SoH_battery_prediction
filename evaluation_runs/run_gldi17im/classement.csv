@@ -1,4 +1,0 @@
-﻿submission,status,attempt,mae_macro_cell_pts,inference_seconds,n_origins,n_pairs,n_cells,rank_mae,rank_inference
-mean_rate,ok,mean_rate/tentative_ecmzmtcf,23.040497256388797,4.3852688208662585,3185.0,341289.0,26.0,1,1
-gru_simple,installation échouée (code 1),gru_simple/tentative_vnkcp577,,,,,,,
-lightgbm,installation échouée (code 1),lightgbm/tentative_iphpr5j3,,,,,,,
